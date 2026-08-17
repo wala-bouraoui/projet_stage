@@ -1,0 +1,163 @@
+.page {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 30px 40px;
+  overflow: hidden;
+}
+
+/* En-tête */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+/* Recherche */
+.search-bar {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  width: 100%;
+  height: 44px;
+  padding: 0 15px;
+  box-sizing: border-box;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-bar input:focus {
+  border-color: #1d466f;
+}
+
+/* Zone scrollable du tableau */
+.table-container {
+  width: 100%;
+  max-width: 100%;
+  max-height: 500px;
+
+  overflow-x: auto;
+  overflow-y: auto;
+
+  border-radius: 10px;
+  background: white;
+}
+
+/* Tableau */
+table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+/* En-tête du tableau */
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+th {
+  background: #f8fafc;
+  color: #1f2937;
+  font-weight: 600;
+  text-align: left;
+  padding: 16px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Cellules */
+td {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Adresse */
+td.adresse {
+  white-space: normal;
+  min-width: 180px;
+  max-width: 250px;
+}
+
+/* Email */
+td:nth-child(5) {
+  min-width: 220px;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 160px;
+  white-space: nowrap;
+}
+
+.actions a {
+  color: #1d466f;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-danger {
+  border: none;
+  background: none;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: inherit;
+  padding: 0;
+}
+
+/* Ligne */
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Aucun résultat */
+.empty {
+  text-align: center;
+  padding: 30px;
+  color: #6b7280;
+}
+
+/* Bouton */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1d466f;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Scrollbar */
+.table-container::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #b8c0c9;
+  border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #f1f3f5;
+}

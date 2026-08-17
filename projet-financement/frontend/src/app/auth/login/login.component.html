@@ -1,0 +1,18 @@
+<div class="login-container">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="soumettre()">
+    <h1>Assistant IA - Financement</h1>
+    <p class="subtitle">Connexion conseiller / administrateur</p>
+
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="nom@banque.tn" />
+
+    <label>Mot de passe</label>
+    <input type="password" formControlName="motDePasse" placeholder="********" />
+
+    <p class="error" *ngIf="erreur">{{ erreur }}</p>
+
+    <button type="submit" [disabled]="form.invalid || chargement">
+      {{ chargement ? 'Connexion...' : 'Se connecter' }}
+    </button>
+  </form>
+</div>

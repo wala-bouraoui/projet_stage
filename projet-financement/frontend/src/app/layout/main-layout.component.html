@@ -1,0 +1,20 @@
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Assistant IA</h3>
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">Tableau de bord</a>
+      <a routerLink="/clients" routerLinkActive="active">Clients</a>
+      <a class="disabled" title="Prochaine étape">Demandes de financement</a>
+      <a *ngIf="estAdmin" routerLink="/admin/utilisateurs" routerLinkActive="active">Utilisateurs</a>
+    </nav>
+    <div class="user-info" *ngIf="utilisateur">
+      <p>{{ utilisateur.prenom }} {{ utilisateur.nom }}</p>
+      <span>{{ utilisateur.role === 'ADMINISTRATEUR' ? 'Administrateur' : 'Conseiller bancaire' }}</span>
+      <button (click)="deconnexion()">Déconnexion</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

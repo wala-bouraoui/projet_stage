@@ -1,0 +1,41 @@
+<div class="setup-container">
+  <form class="setup-card" [formGroup]="form" (ngSubmit)="soumettre()">
+    <h1>Assistant IA - Financement</h1>
+    <p class="subtitle">Première utilisation : créez le compte administrateur</p>
+
+    <div class="row">
+      <div class="field">
+        <label>Nom</label>
+        <input type="text" formControlName="nom" placeholder="Ben Salah" />
+      </div>
+      <div class="field">
+        <label>Prénom</label>
+        <input type="text" formControlName="prenom" placeholder="Amine" />
+      </div>
+    </div>
+
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="admin@banque.tn" />
+
+    <div class="row">
+      <div class="field">
+        <label>Mot de passe</label>
+        <input type="password" formControlName="motDePasse" placeholder="********" />
+      </div>
+      <div class="field">
+        <label>Confirmation</label>
+        <input type="password" formControlName="confirmation" placeholder="********" />
+      </div>
+    </div>
+
+    <p class="error" *ngIf="erreur">{{ erreur }}</p>
+
+    <button type="submit" [disabled]="form.invalid || chargement">
+      {{ chargement ? 'Création...' : 'Créer le compte administrateur' }}
+    </button>
+
+    <p class="hint">
+      Ce compte pourra ensuite créer les comptes des conseillers bancaires.
+    </p>
+  </form>
+</div>

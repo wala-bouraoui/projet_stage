@@ -1,0 +1,75 @@
+<div class="page">
+  <div class="header">
+    <h2>Clients</h2>
+    <a routerLink="/clients/nouveau" class="btn-primary">+ Nouveau client</a>
+  </div>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Rechercher par nom, prénom, CIN, date de naissance, email, téléphone, adresse ou profession..."
+      [(ngModel)]="motCle"
+      (ngModelChange)="rechercher()"
+    />
+  </div>
+
+  <!-- Zone du tableau scrollable -->
+  <div class="table-container" *ngIf="!chargement; else loading">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>CIN</th>
+          <th>Date de naissance</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Adresse</th>
+          <th>Profession</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let c of clients">
+          <td>{{ c.nom }}</td>
+          <td>{{ c.prenom }}</td>
+          <td>{{ c.cin || '-' }}</td>
+
+          <td>
+            {{ c.dateNaissance ? (c.dateNaissance | date:'dd/MM/yyyy') : '-' }}
+          </td>
+
+          <td>{{ c.email }}</td>
+          <td>{{ c.telephone || '-' }}</td>
+          <td class="adresse">{{ c.adresse || '-' }}</td>
+          <td>{{ c.profession || '-' }}</td>
+
+          <td class="actions">
+            <a [routerLink]="['/clients', c.id, 'modifier']">
+              Modifier
+            </a>
+
+            <button
+              class="link-danger"
+              (click)="supprimer(c)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="clients.length === 0">
+          <td colspan="9" class="empty">
+            Aucun client trouvé.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <ng-template #loading>
+    <p>Chargement...</p>
+  </ng-template>
+</div>

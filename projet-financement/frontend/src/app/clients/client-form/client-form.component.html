@@ -1,0 +1,55 @@
+<div class="page">
+  <h2>{{ modeEdition ? 'Modifier le client' : 'Nouveau client' }}</h2>
+
+  <form class="form-card" [formGroup]="form" (ngSubmit)="soumettre()">
+    <div class="row">
+      <div class="field">
+        <label>Nom *</label>
+        <input formControlName="nom" />
+      </div>
+      <div class="field">
+        <label>Prénom *</label>
+        <input formControlName="prenom" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>CIN</label>
+        <input formControlName="cin" />
+      </div>
+      <div class="field">
+        <label>Date de naissance</label>
+        <input type="date" formControlName="dateNaissance" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Email *</label>
+        <input type="email" formControlName="email" />
+      </div>
+      <div class="field">
+        <label>Téléphone</label>
+        <input formControlName="telephone" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Adresse</label>
+      <input formControlName="adresse" />
+    </div>
+
+    <div class="field">
+      <label>Profession</label>
+      <input formControlName="profession" />
+    </div>
+
+    <p class="error" *ngIf="erreur">{{ erreur }}</p>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" (click)="annuler()">Annuler</button>
+      <button type="submit" class="btn-primary" [disabled]="form.invalid">Enregistrer</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,46 @@
+<div class="page">
+  <h2>{{ modeEdition ? 'Modifier le compte' : 'Nouveau compte utilisateur' }}</h2>
+
+  <form class="form-card" [formGroup]="form" (ngSubmit)="soumettre()">
+    <div class="row">
+      <div class="field">
+        <label>Nom</label>
+        <input type="text" formControlName="nom" />
+      </div>
+      <div class="field">
+        <label>Prénom</label>
+        <input type="text" formControlName="prenom" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input type="email" formControlName="email" />
+      <span class="hint" *ngIf="modeEdition">L'email n'est pas modifiable après création.</span>
+    </div>
+
+    <div class="field" *ngIf="!modeEdition">
+      <label>Mot de passe</label>
+      <input type="password" formControlName="motDePasse" placeholder="6 caractères minimum" />
+    </div>
+
+    <div class="field">
+      <label>Rôle</label>
+      <select formControlName="role">
+        <option value="CONSEILLER_BANCAIRE">Conseiller bancaire</option>
+        <option value="ADMINISTRATEUR">Administrateur</option>
+      </select>
+    </div>
+
+    <p class="error" *ngIf="erreur">{{ erreur }}</p>
+
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" [routerLink]="['/admin/utilisateurs']">
+        Annuler
+      </button>
+      <button type="submit" class="btn-primary" [disabled]="form.invalid || chargement">
+        {{ chargement ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</div>
